@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skyfarer save v2",
+  "type": "object",
+  "required": [
+    "meta",
+    "player",
+    "economy",
+    "inventory",
+    "world"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "saveFormat",
+        "build"
+      ],
+      "properties": {
+        "saveFormat": {
+          "const": 2
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "migrationTrail": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "player": {
+      "type": "object",
+      "required": [
+        "id",
+        "callsign",
+        "level"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "callsign": {
+          "type": "string",
+          "minLength": 1
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "economy": {
+      "$ref": "#/$defs/economy"
+    },
+    "inventory": {
+      "$ref": "#/$defs/inventory"
+    },
+    "world": {
+      "$ref": "#/$defs/world"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "economy": {
+      "type": "object",
+      "required": [
+        "credits",
+        "shards"
+      ],
+      "properties": {
+        "credits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shards": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "count",
+          "favorite"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "favorite": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "world": {
+      "type": "object",
+      "required": [
+        "sector",
+        "completedMissions"
+      ],
+      "properties": {
+        "sector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completedMissions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,27 @@
+name: Feature request
+description: Propose a focused compatibility check or migration capability.
+title: "[Feature] "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Save compatibility problem
+      description: What real game update or save format change cannot be checked today?
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Minimal synthetic example
+      description: Show the old shape, desired new shape, and invariant.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: Include the expected failure mode and exit code.
+    validations:
+      required: true

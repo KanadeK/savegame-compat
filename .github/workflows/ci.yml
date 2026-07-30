@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Node ${{ matrix.node }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run lint
+      - run: npm test
+      - run: npm run test:acceptance
+      - run: npm run check:secrets
+      - run: npm run check:links
+
+  action-smoke:
+    name: Local Action smoke
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          config: examples/skyfarer/savegame.config.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: savegame-compat-action-report
+          path: artifacts/savegame-compat-report.*
+          if-no-files-found: error
+
+  package:
+    name: Release package
+    runs-on: ubuntu-latest
+    needs: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run test:reproducibility
+      - run: npm run test:package
+      - uses: actions/upload-artifact@v4
+        with:
+          name: savegame-compat-release-candidate
+          path: artifacts/
+          if-no-files-found: error

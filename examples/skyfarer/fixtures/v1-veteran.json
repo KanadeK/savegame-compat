@@ -1,0 +1,33 @@
+{
+  "meta": {
+    "saveFormat": 1,
+    "build": "0.7.4"
+  },
+  "player": {
+    "id": "pilot-veteran-001",
+    "callsign": "Mira",
+    "level": 12
+  },
+  "wallet": {
+    "gold": 1250
+  },
+  "inventory": [
+    {
+      "itemId": "laser_mk1",
+      "qty": 1,
+      "favorite": "1"
+    },
+    {
+      "itemId": "repair_kit",
+      "qty": 4,
+      "favorite": "false"
+    }
+  ],
+  "world": {
+    "sector": "Aster-4",
+    "completedMissions": [
+      "intro",
+      "relay-rescue"
+    ]
+  }
+}

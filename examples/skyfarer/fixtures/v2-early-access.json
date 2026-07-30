@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "saveFormat": 2,
+    "build": "0.9.1",
+    "migrationTrail": [
+      1
+    ]
+  },
+  "player": {
+    "id": "pilot-ea-017",
+    "callsign": "Juniper",
+    "level": 7
+  },
+  "economy": {
+    "credits": 840,
+    "shards": 12
+  },
+  "inventory": [
+    {
+      "id": "plasma_cutter",
+      "count": 1,
+      "favorite": true
+    },
+    {
+      "id": "nav_beacon",
+      "count": 2,
+      "favorite": false
+    }
+  ],
+  "world": {
+    "sector": "Lumen-2",
+    "completedMissions": [
+      "intro"
+    ]
+  }
+}

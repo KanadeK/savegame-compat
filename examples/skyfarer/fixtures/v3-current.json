@@ -1,0 +1,37 @@
+{
+  "meta": {
+    "saveFormat": 3,
+    "build": "1.0.0",
+    "migrationTrail": [
+      1,
+      2
+    ]
+  },
+  "profile": {
+    "playerId": "pilot-current-100",
+    "displayName": "Sol"
+  },
+  "stats": {
+    "level": 18
+  },
+  "economy": {
+    "credits": 4320,
+    "shards": 35
+  },
+  "inventory": [
+    {
+      "id": "ion_lance",
+      "count": 1,
+      "favorite": true,
+      "acquiredBy": "mission-reward"
+    }
+  ],
+  "progress": {
+    "currentSector": "Crown-1",
+    "completedMissionIds": [
+      "intro",
+      "relay-rescue",
+      "crown-approach"
+    ]
+  }
+}

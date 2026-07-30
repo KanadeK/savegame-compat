@@ -1,0 +1,8 @@
+artifacts/
+coverage/
+node_modules/
+.npm-cache/
+*.log
+*.migrated.json
+.DS_Store
+Thumbs.db

@@ -1,0 +1,31 @@
+name: Savegame Compat
+description: Fail a pull request when committed old save files can no longer migrate to the current format.
+author: KanadeK
+branding:
+  icon: shield
+  color: purple
+inputs:
+  config:
+    description: Path to savegame.config.json
+    required: false
+    default: savegame.config.json
+  json_report:
+    description: JSON report output path
+    required: false
+    default: artifacts/savegame-compat-report.json
+  html_report:
+    description: HTML report output path
+    required: false
+    default: artifacts/savegame-compat-report.html
+outputs:
+  ok:
+    description: Whether every fixture migrated and passed its invariants
+  report:
+    description: Human-readable compatibility summary
+  json_report:
+    description: JSON report path
+  html_report:
+    description: HTML report path
+runs:
+  using: node20
+  main: action/index.js

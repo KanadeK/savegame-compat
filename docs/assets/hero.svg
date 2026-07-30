@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">savegame-compat</title>
+  <desc id="desc">Three versioned save crystals pass through migration gates into a protected current save.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#10182d"/>
+      <stop offset="1" stop-color="#241b42"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#72e3c2"/>
+      <stop offset="1" stop-color="#2fa687"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect width="1200" height="420" rx="28" fill="url(#bg)"/>
+  <g opacity=".16" stroke="#9aa7cf">
+    <path d="M0 70h1200M0 140h1200M0 210h1200M0 280h1200M0 350h1200"/>
+    <path d="M100 0v420M200 0v420M300 0v420M400 0v420M500 0v420M600 0v420M700 0v420M800 0v420M900 0v420M1000 0v420M1100 0v420"/>
+  </g>
+  <g transform="translate(70 95)">
+    <text x="0" y="0" fill="#8fa3d9" font-family="ui-monospace,monospace" font-size="18" font-weight="700" letter-spacing="3">GAME SAVE COMPATIBILITY CI</text>
+    <text x="0" y="60" fill="#f6f8ff" font-family="Inter,system-ui,sans-serif" font-size="58" font-weight="800">savegame-compat</text>
+    <text x="2" y="104" fill="#b8c2dc" font-family="Inter,system-ui,sans-serif" font-size="23">Keep every player journey loadable.</text>
+    <g transform="translate(0 150)">
+      <rect width="86" height="42" rx="21" fill="#292d51" stroke="#5f6da0"/>
+      <text x="43" y="27" text-anchor="middle" fill="#cbd5f5" font-family="ui-monospace,monospace" font-size="15" font-weight="700">v1</text>
+      <path d="M98 21h42" stroke="#6676ad" stroke-width="3"/>
+      <path d="M133 14l10 7-10 7" fill="none" stroke="#6676ad" stroke-width="3"/>
+      <rect x="150" width="86" height="42" rx="21" fill="#292d51" stroke="#5f6da0"/>
+      <text x="193" y="27" text-anchor="middle" fill="#cbd5f5" font-family="ui-monospace,monospace" font-size="15" font-weight="700">v2</text>
+      <path d="M248 21h42" stroke="#6676ad" stroke-width="3"/>
+      <path d="M283 14l10 7-10 7" fill="none" stroke="#6676ad" stroke-width="3"/>
+      <rect x="300" width="116" height="42" rx="21" fill="#173f3d" stroke="#55d6b5"/>
+      <text x="358" y="27" text-anchor="middle" fill="#7cf0ce" font-family="ui-monospace,monospace" font-size="15" font-weight="700">CURRENT</text>
+    </g>
+  </g>
+  <g transform="translate(775 57)">
+    <circle cx="164" cy="151" r="137" fill="#4d3c811f" stroke="#8f77df55" stroke-width="2"/>
+    <path d="M165 30l94 35v77c0 78-41 130-94 154-53-24-94-76-94-154V65z" fill="url(#shield)" filter="url(#glow)"/>
+    <path d="M165 63l62 23v58c0 50-24 88-62 110-38-22-62-60-62-110V86z" fill="#13243b" opacity=".9"/>
+    <path d="M130 150l24 25 50-58" fill="none" stroke="#83f4d2" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+    <g font-family="ui-monospace,monospace" font-size="15" font-weight="700">
+      <rect x="-38" y="77" width="68" height="42" rx="9" fill="#302958" stroke="#806dd0"/>
+      <text x="-4" y="103" text-anchor="middle" fill="#d7d0ff">v1</text>
+      <rect x="-20" y="137" width="68" height="42" rx="9" fill="#302958" stroke="#806dd0"/>
+      <text x="14" y="163" text-anchor="middle" fill="#d7d0ff">v2</text>
+      <rect x="-38" y="197" width="68" height="42" rx="9" fill="#302958" stroke="#806dd0"/>
+      <text x="-4" y="223" text-anchor="middle" fill="#d7d0ff">v3</text>
+    </g>
+  </g>
+</svg>

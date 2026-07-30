@@ -1,0 +1,39 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run verify
+      - run: node scripts/check-tag.mjs
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          gh release create "$GITHUB_REF_NAME"
+          artifacts/savegame-compat-v*.tgz
+          artifacts/savegame-compat-skyfarer-example-v*.zip
+          artifacts/release-manifest.json
+          artifacts/SHA256SUMS.txt
+          --verify-tag
+          --title "savegame-compat $GITHUB_REF_NAME"
+          --notes-file RELEASE_NOTES.md
+          --latest

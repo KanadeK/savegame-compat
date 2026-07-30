@@ -1,0 +1,68 @@
+{
+  "name": "savegame-compat",
+  "version": "0.1.0",
+  "description": "Prevent game updates from breaking player saves by testing every versioned JSON fixture through a deterministic migration chain.",
+  "type": "module",
+  "license": "MIT",
+  "author": "KanadeK <121669563+KanadeK@users.noreply.github.com>",
+  "homepage": "https://github.com/KanadeK/savegame-compat#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/savegame-compat.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KanadeK/savegame-compat/issues"
+  },
+  "keywords": [
+    "gamedev",
+    "savegame",
+    "save-file",
+    "migration",
+    "backward-compatibility",
+    "game-development",
+    "unity",
+    "godot",
+    "github-action",
+    "ci"
+  ],
+  "bin": {
+    "savegame-compat": "./bin/savegame-compat.js"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./action": "./src/action.js",
+    "./schema": "./schema/savegame-compat.schema.json"
+  },
+  "files": [
+    "action",
+    "bin",
+    "docs",
+    "examples",
+    "schema",
+    "src",
+    "action.yml",
+    "CHANGELOG.md",
+    "README.md",
+    "README.zh-CN.md",
+    "SECURITY.md",
+    "SUPPORT.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test",
+    "test:acceptance": "node scripts/acceptance.mjs",
+    "check:secrets": "node scripts/secret-scan.mjs",
+    "check:links": "node scripts/link-check.mjs",
+    "check": "npm run lint && npm test && npm run test:acceptance && npm run check:secrets && npm run check:links",
+    "demo": "node bin/savegame-compat.js verify --config examples/skyfarer/savegame.config.json --json artifacts/demo-report.json --html artifacts/demo-report.html",
+    "package": "node scripts/package-release.mjs",
+    "test:reproducibility": "node scripts/reproducibility.mjs",
+    "test:package": "node scripts/package-smoke.mjs",
+    "verify": "node scripts/verify.mjs",
+    "release:check": "node scripts/release-check.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

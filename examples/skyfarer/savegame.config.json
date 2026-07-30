@@ -1,0 +1,70 @@
+{
+  "$schema": "../../schema/savegame-compat.schema.json",
+  "formatVersion": 1,
+  "project": "Skyfarer",
+  "currentVersion": 3,
+  "versionPath": "/meta/saveFormat",
+  "fixturesDir": "fixtures",
+  "schemas": {
+    "1": "schemas/v1.schema.json",
+    "2": "schemas/v2.schema.json",
+    "3": "schemas/v3.schema.json"
+  },
+  "migrations": [
+    {
+      "from": 1,
+      "to": 2,
+      "file": "migrations/1-to-2.json"
+    },
+    {
+      "from": 2,
+      "to": 3,
+      "file": "migrations/2-to-3.mjs"
+    }
+  ],
+  "invariants": [
+    {
+      "id": "player-id-survives",
+      "check": "preserved",
+      "before": "/player/id",
+      "after": "/profile/playerId",
+      "sourceVersions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "player-level-survives",
+      "check": "preserved",
+      "before": "/player/level",
+      "after": "/stats/level",
+      "sourceVersions": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "inventory-cardinality-survives",
+      "check": "length-preserved",
+      "before": "/inventory",
+      "after": "/inventory"
+    },
+    {
+      "id": "credits-never-negative",
+      "check": "gte",
+      "path": "/economy/credits",
+      "value": 0
+    },
+    {
+      "id": "inventory-ids-unique",
+      "check": "unique-by",
+      "path": "/inventory",
+      "key": "/id"
+    },
+    {
+      "id": "player-id-present",
+      "check": "exists",
+      "path": "/profile/playerId"
+    }
+  ]
+}

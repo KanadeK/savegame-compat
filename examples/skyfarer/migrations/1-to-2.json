@@ -1,0 +1,57 @@
+{
+  "formatVersion": 1,
+  "operations": [
+    {
+      "op": "assert",
+      "path": "/wallet/gold",
+      "exists": true
+    },
+    {
+      "op": "default",
+      "path": "/economy",
+      "value": {}
+    },
+    {
+      "op": "move",
+      "from": "/wallet/gold",
+      "path": "/economy/credits"
+    },
+    {
+      "op": "remove",
+      "path": "/wallet"
+    },
+    {
+      "op": "default",
+      "path": "/economy/shards",
+      "value": 0
+    },
+    {
+      "op": "default",
+      "path": "/meta/migrationTrail",
+      "value": [
+        1
+      ]
+    },
+    {
+      "op": "map-array",
+      "path": "/inventory",
+      "operations": [
+        {
+          "op": "move",
+          "from": "/itemId",
+          "path": "/id"
+        },
+        {
+          "op": "move",
+          "from": "/qty",
+          "path": "/count"
+        },
+        {
+          "op": "coerce",
+          "path": "/favorite",
+          "to": "boolean"
+        }
+      ]
+    }
+  ]
+}

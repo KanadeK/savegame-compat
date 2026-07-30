@@ -1,0 +1,50 @@
+name: Bug report
+description: Report a reproducible compatibility, CLI, Action, or packaging failure.
+title: "[Bug] "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use synthetic data. Never upload a player's real save or a proprietary game asset.
+  - type: input
+    id: version
+    attributes:
+      label: savegame-compat version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options:
+        - CLI verify
+        - CLI inspect or migrate
+        - GitHub Action
+        - Declarative migration
+        - JavaScript migration
+        - Packaging
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Minimal reproduction
+      description: Include command, synthetic config/schema/fixture, exit code, and error code.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy confirmation
+      options:
+        - label: I removed player data, secrets, and proprietary game content.
+          required: true

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Skyfarer save v3",
+  "type": "object",
+  "required": [
+    "meta",
+    "profile",
+    "stats",
+    "economy",
+    "inventory",
+    "progress"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "saveFormat",
+        "build",
+        "migrationTrail"
+      ],
+      "properties": {
+        "saveFormat": {
+          "const": 3
+        },
+        "build": {
+          "type": "string",
+          "minLength": 1
+        },
+        "migrationTrail": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "playerId",
+        "displayName"
+      ],
+      "properties": {
+        "playerId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "stats": {
+      "type": "object",
+      "required": [
+        "level"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "additionalProperties": false
+    },
+    "economy": {
+      "$ref": "#/$defs/economy"
+    },
+    "inventory": {
+      "$ref": "#/$defs/inventory"
+    },
+    "progress": {
+      "type": "object",
+      "required": [
+        "currentSector",
+        "completedMissionIds"
+      ],
+      "properties": {
+        "currentSector": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completedMissionIds": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "economy": {
+      "type": "object",
+      "required": [
+        "credits",
+        "shards"
+      ],
+      "properties": {
+        "credits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "shards": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "count",
+          "favorite",
+          "acquiredBy"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "favorite": {
+            "type": "boolean"
+          },
+          "acquiredBy": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}
