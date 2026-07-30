@@ -62,7 +62,7 @@ if (packageJson.version !== VERSION) {
   );
 }
 const action = await readFile(path.join(ROOT, "action.yml"), "utf8");
-for (const required of ["using: node20", "main: action/index.js", "name: Savegame Compat"]) {
+for (const required of ["using: node24", "main: action/index.js", "name: Savegame Compat"]) {
   if (!action.includes(required)) {
     problems.push(`action.yml is missing: ${required}`);
   }

@@ -27,5 +27,5 @@ outputs:
   html_report:
     description: HTML report path
 runs:
-  using: node20
+  using: node24
   main: action/index.js

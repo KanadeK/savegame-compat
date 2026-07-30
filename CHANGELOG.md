@@ -7,8 +7,9 @@ and semantic versioning.
 
 ### Changed
 
-- Upgraded the official checkout and Node setup actions to their Node 24-based
-  v6 releases, removing GitHub's Node 20 action-runtime deprecation warning.
+- Upgraded the repository's official checkout and Node setup actions to v6,
+  artifact upload to v7, and this Action's runtime to Node 24, removing
+  GitHub's Node 20 action-runtime deprecation warnings.
 - Updated installation and workflow examples to pin the warning-free v0.1.1
   release.
 

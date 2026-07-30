@@ -39,7 +39,7 @@ jobs:
       - uses: ./
         with:
           config: examples/skyfarer/savegame.config.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: savegame-compat-action-report
@@ -59,7 +59,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run test:reproducibility
       - run: npm run test:package
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: savegame-compat-release-candidate
           path: artifacts/
