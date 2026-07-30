@@ -38,7 +38,7 @@ async function capture(arguments_, cwd = root) {
 
 test("runCli prints help and version", async () => {
   assert.match((await capture(["--help"])).stdout, /savegame-compat/);
-  assert.equal((await capture(["--version"])).stdout.trim(), "0.1.0");
+  assert.equal((await capture(["--version"])).stdout.trim(), "0.1.1");
 });
 
 test("runCli verify returns a real compatibility report", async () => {

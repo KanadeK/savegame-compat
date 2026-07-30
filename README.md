@@ -88,7 +88,7 @@ values.
 Install from the tagged GitHub source:
 
 ```bash
-npm install --save-dev github:KanadeK/savegame-compat#v0.1.0
+npm install --save-dev github:KanadeK/savegame-compat#v0.1.1
 npx savegame-compat init
 npx savegame-compat verify
 ```
@@ -169,8 +169,8 @@ jobs:
   saves:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: KanadeK/savegame-compat@v0.1.0
+      - uses: actions/checkout@v6
+      - uses: KanadeK/savegame-compat@v0.1.1
         with:
           config: savegame.config.json
       - uses: actions/upload-artifact@v4

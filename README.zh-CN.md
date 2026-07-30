@@ -57,7 +57,7 @@ Migration executions: 3; fixture versions: 1, 2, 3
 ## 接入自己的游戏
 
 ```bash
-npm install --save-dev github:KanadeK/savegame-compat#v0.1.0
+npm install --save-dev github:KanadeK/savegame-compat#v0.1.1
 npx savegame-compat init
 npx savegame-compat verify
 ```
@@ -76,8 +76,8 @@ npx savegame-compat verify
 ## GitHub Action
 
 ```yaml
-- uses: actions/checkout@v4
-- uses: KanadeK/savegame-compat@v0.1.0
+- uses: actions/checkout@v6
+- uses: KanadeK/savegame-compat@v0.1.1
   with:
     config: savegame.config.json
 ```

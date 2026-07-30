@@ -3,6 +3,15 @@
 All notable changes use [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and semantic versioning.
 
+## [0.1.1] - 2026-07-30
+
+### Changed
+
+- Upgraded the official checkout and Node setup actions to their Node 24-based
+  v6 releases, removing GitHub's Node 20 action-runtime deprecation warning.
+- Updated installation and workflow examples to pin the warning-free v0.1.1
+  release.
+
 ## [0.1.0] - 2026-07-30
 
 ### Added
@@ -20,4 +29,5 @@ and semantic versioning.
 - Unit, integration, failure-path, packaging, checksum, and clean-install tests.
 - Bilingual README, CI guidance, architecture, research, and repair manual.
 
+[0.1.1]: https://github.com/KanadeK/savegame-compat/releases/tag/v0.1.1
 [0.1.0]: https://github.com/KanadeK/savegame-compat/releases/tag/v0.1.0
