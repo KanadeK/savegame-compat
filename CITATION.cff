@@ -7,4 +7,4 @@ type: software
 authors:
   - name: KanadeK
 repository-code: https://github.com/KanadeK/savegame-compat
-license: MIT
+license-url: "https://github.com/KanadeK/savegame-compat/blob/main/LICENSE"
